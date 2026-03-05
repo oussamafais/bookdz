@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة السايبر - متجر الكتب الرقمي</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a0a0f;
+            --secondary-dark: #12121a;
+            --accent-blue: #00d9ff;
+            --accent-purple: #9d4edd;
+            --accent-green: #00ff9d;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0b0;
+            --card-dark: #1a1a24;
+            --card-border: #2a2a3a;
+            --glow-blue: 0 0 15px rgba(0, 217, 255, 0.5);
+            --glow-purple: 0 0 15px rgba(157, 78, 221, 0.5);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--primary-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 217, 255, 0.05) 0%, transparent 20%);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Changa', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple));
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--accent-purple), var(--accent-blue));
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(42, 42, 58, 0.5);
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+        
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            border-radius: 2px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 8px;
+            color: var(--text-secondary) !important;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-blue) !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .navbar-toggler {
+            border: 1px solid var(--card-border);
+            padding: 8px 12px;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 2px rgba(0, 217, 255, 0.2);
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 217, 255, 0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        .search-box {
+            background-color: var(--card-dark);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            padding: 8px 20px;
+            width: 300px;
+            transition: var(--transition);
+        }
+        
+        .search-box:focus-within {
+            border-color: var(--accent-blue);
+            box-shadow: var(--glow-blue);
+        }
+        
+        .search-input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            width: 100%;
+            outline: none;
+        }
+        
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .cart-icon {
+            position: relative;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        
+        .cart-icon:hover {
+            color: var(--accent-blue);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(to bottom right, var(--accent-purple), var(--accent-blue));
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(10, 10, 15, 0.9) 0%, rgba(26, 26, 36, 0.9) 100%);
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 217, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(157, 78, 221, 0.1) 0%, transparent 40%);
+            z-index: -1;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-text {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            color: var(--text-secondary);
+            max-width: 90%;
+        }
+        
+        .typewriter-text {
+            display: inline-block;
+            border-right: 3px solid var(--accent-blue);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent-blue) }
+        }
+        
+        .hero-image-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--card-border);
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: var(--transition);
+            filter: grayscale(30%) brightness(0.9);
+        }
+        
+        .hero-image:hover {
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.05);
+        }
+        
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(10, 10, 15, 0.9) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+        }
+        
+        .image-overlay-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Buttons */
+        .btn-cyber {
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            border: none;
+            padding: 12px 35px;
+            font-weight: 600;
+            border-radius: 5px;
+            color: white;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-cyber::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(to right, var(--accent-purple), var(--accent-blue));
+            transition: var(--transition);
+            z-index: -1;
+        }
+        
+        .btn-cyber:hover::before {
+            width: 100%;
+        }
+        
+        .btn-cyber:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 217, 255, 0.2);
+        }
+        
+        .btn-outline-cyber {
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            padding: 10px 30px;
+            font-weight: 600;
+            border-radius: 5px;
+            color: var(--accent-blue);
+            transition: var(--transition);
+        }
+        
+        .btn-outline-cyber:hover {
+            background-color: rgba(0, 217, 255, 0.1);
+            box-shadow: var(--glow-blue);
+            transform: translateY(-3px);
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background-color: var(--secondary-dark);
+            position: relative;
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent-blue), transparent);
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: rgba(26, 26, 36, 0.5);
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: var(--glow-blue);
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-green), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .stat-text {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        /* Books Section */
+        .books-section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            border-radius: 3px;
+        }
+        
+        .book-card {
+            background-color: var(--card-dark);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        
+        .book-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: var(--glow-blue);
+            transform: translateY(-10px);
+        }
+        
+        .book-img-container {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .book-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .book-card:hover .book-img {
+            transform: scale(1.1);
+        }
+        
+        .book-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(to right, var(--accent-purple), var(--accent-blue));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .book-info {
+            padding: 25px;
+        }
+        
+        .book-category {
+            color: var(--accent-green);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        
+        .book-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            height: 65px;
+            overflow: hidden;
+        }
+        
+        .book-author {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+        
+        .book-rating {
+            color: var(--accent-green);
+            margin-bottom: 15px;
+        }
+        
+        .book-price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .book-price {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Categories Section */
+        .categories-section {
+            padding: 80px 0;
+            background-color: var(--secondary-dark);
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .category-card {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 200px;
+            position: relative;
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+        
+        .category-card:hover {
+            border-color: var(--accent-purple);
+            box-shadow: var(--glow-purple);
+            transform: translateY(-10px);
+        }
+        
+        .category-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+            filter: brightness(0.7);
+        }
+        
+        .category-card:hover .category-img {
+            filter: brightness(1);
+            transform: scale(1.1);
+        }
+        
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 30%, rgba(10, 10, 15, 0.9) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 25px;
+        }
+        
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        /* Newsletter Section */
+        .newsletter-section {
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 26, 36, 0.9) 0%, rgba(10, 10, 15, 0.9) 100%);
+            z-index: -1;
+        }
+        
+        .newsletter-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .newsletter-box {
+            background-color: var(--card-dark);
+            border-radius: 10px;
+            padding: 50px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .newsletter-form {
+            margin-top: 30px;
+        }
+        
+        .form-control-cyber {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 5px;
+            padding: 15px 20px;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+        
+        .form-control-cyber:focus {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-blue);
+            box-shadow: var(--glow-blue);
+            color: var(--text-primary);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--secondary-dark);
+            padding: 70px 0 20px;
+            border-top: 1px solid var(--card-border);
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .footer-text {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+        
+        .footer-links h5 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h5::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent-blue), transparent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-blue);
+            padding-right: 8px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background-color: var(--card-dark);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 45px;
+            margin-left: 10px;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            border: 1px solid var(--card-border);
+        }
+        
+        .social-icons a:hover {
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            color: white;
+            transform: translateY(-5px);
+            border-color: transparent;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 50px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .copyright a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* Matrix Effect */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.03;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .search-box {
+                width: 250px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 100px 0 60px;
+            }
+            
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            
+            .hero-text {
+                font-size: 1.1rem;
+                max-width: 100%;
+            }
+            
+            .stats-section, .books-section, .categories-section {
+                padding: 60px 0;
+            }
+            
+            .stat-card {
+                margin-bottom: 30px;
+            }
+            
+            .newsletter-box {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .btn-cyber, .btn-outline-cyber {
+                padding: 10px 25px;
+                font-size: 0.95rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .footer-links {
+                margin-bottom: 30px;
+            }
+            
+            .search-box {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Background Effect -->
+    <canvas id="matrixCanvas" class="matrix-bg"></canvas>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-code me-2"></i>مكتبة السايبر
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories">التصنيفات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bestsellers">الأكثر مبيعاً</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#new-releases">الجديد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#offers">العروض</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center flex-wrap">
+                    <div class="search-box me-3 d-none d-lg-flex">
+                        <i class="fas fa-search me-2 text-secondary"></i>
+                        <input type="text" class="search-input" placeholder="ابحث عن كتاب...">
+                    </div>
+                    
+                    <a href="#" class="cart-icon me-4">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge">3</span>
+                    </a>
+                    
+                    <a href="#" class="btn btn-cyber">
+                        <i class="fas fa-user me-2"></i> دخول
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 fade-in-up">
+                    <h1 class="hero-title">اكتشف عالم <span class="typewriter-text">الكتب الرقمية</span></h1>
+                    <p class="hero-text">مرحباً بك في مكتبة المستقبل. نوفر لك أحدث الكتب الرقمية والورقية في جميع المجالات بتصميم عصري وتجربة مستخدم فريدة.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#bestsellers" class="btn btn-cyber">تصفح المكتبة</a>
+                        <a href="#new-releases" class="btn btn-outline-cyber">الإصدارات الجديدة</a>
+                    </div>
+                    
+                    <div class="mt-5 pt-4">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <h3 class="text-accent">+10,000</h3>
+                                    <p class="text-secondary">كتاب رقمي</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <h3 class="text-accent">+2,500</h3>
+                                    <p class="text-secondary">كاتب عربي</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <h3 class="text-accent">24/7</h3>
+                                    <p class="text-secondary">دعم فني</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="hero-image-container">
+                        <img src="https://images.unsplash.com/photo-1551029506-0807df4e2031?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1634&q=80" alt="مكتبة الكتب الرقمية" class="hero-image">
+                        <div class="image-overlay">
+                            <h3 class="image-overlay-text">مكتبة المستقبل بين يديك</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="stat-card fade-in-up">
+                        <div class="stat-number">+25,000</div>
+                        <div class="stat-text">كتاب ورقي</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="stat-card fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="stat-number">+50,000</div>
+                        <div class="stat-text">عميل راضٍ</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="stat-card fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="stat-number">+120</div>
+                        <div class="stat-text">دار نشر</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="stat-card fade-in-up" style="animation-delay: 0.3s;">
+                        <div class="stat-number">24h</div>
+                        <div class="stat-text">توصيل سريع</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bestsellers Section -->
+    <section class="books-section" id="bestsellers">
+        <div class="container">
+            <h2 class="section-title">الأكثر مبيعاً هذا الأسبوع</h2>
+            
+            <div class="row">
+                <!-- Book 1 -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="book-card fade-in-up">
+                        <div class="book-img-container">
+                            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="تكنولوجيا المستقبل" class="book-img">
+                            <div class="book-badge">الأكثر مبيعاً</div>
+                        </div>
+                        <div class="book-info">
+                            <div class="book-category">تكنولوجيا</div>
+                            <h4 class="book-title">مستقبل الذكاء الاصطناعي: تحديات وفرص</h4>
+                            <p class="book-author">د. خالد العلي</p>
+                            <div class="book-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="ms-2">(124)</span>
+                            </div>
+                            <div class="book-price-section">
+                                <div class="book-price">89 ر.س</div>
+                                <button class="btn btn-cyber btn-sm"><i class="fas fa-cart-plus me-2"></i>شراء</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 2 -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="book-card fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="book-img-container">
+                            <img src="https://images.unsplash.com/photo-1531346688376-ab6275c4725e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="رواية الظل الرقمي" class="book-img">
+                            <div class="book-badge">جديد</div>
+                        </div>
+                        <div class="book-info">
+                            <div class="book-category">روايات تشويق</div>
+                            <h4 class="book-title">الظل الرقمي: رواية تشويق مستقبلية</h4>
+                            <p class="book-author">منى القحطاني</p>
+                            <div class="book-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="ms-2">(89)</span>
+                            </div>
+                            <div class="book-price-section">
+                                <div class="book-price">65 ر.س</div>
+                                <button class="btn btn-cyber btn-sm"><i class="fas fa-cart-plus me-2"></i>شراء</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 3 -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="book-card fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="book-img-container">
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1011&q=80" alt="أمن المعلومات" class="book-img">
+                            <div class="book-badge">الأكثر تقييماً</div>
+                        </div>
+                        <div class="book-info">
+                            <div class="book-category">أمن معلومات</div>
+                            <h4 class="book-title">أمن المعلومات في عصر الرقمنة</h4>
+                            <p class="book-author">أ. محمد السبيعي</p>
+                            <div class="book-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="ms-2">(203)</span>
+                            </div>
+                            <div class="book-price-section">
+                                <div class="book-price">120 ر.س</div>
+                                <button class="btn btn-cyber btn-sm"><i class="fas fa-cart-plus me-2"></i>شراء</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 4 -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="book-card fade-in-up" style="animation-delay: 0.3s;">
+                        <div class="book-img-container">
+                            <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1176&q=80" alt="علم البيانات" class="book-img">
+                        </div>
+                        <div class="book-info">
+                            <div class="book-category">علم البيانات</div>
+                            <h4 class="book-title">علم البيانات: من المبتدئ إلى المحترف</h4>
+                            <p class="book-author">د. سعيد الغامدي</p>
+                            <div class="book-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="ms-2">(156)</span>
+                            </div>
+                            <div class="book-price-section">
+                                <div class="book-price">95 ر.س</div>
+                                <button class="btn btn-cyber btn-sm"><i class="fas fa-cart-plus me-2"></i>شراء</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <h2 class="section-title">تصفح حسب التصنيف</h2>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="category-card fade-in-up">
+                        <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="روايات وأدب" class="category-img">
+                        <div class="category-overlay">
+                            <h3 class="category-title">روايات وأدب</h3>
+                            <p>أكثر من 5000 عنوان</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="category-card fade-in-up" style="animation-delay: 0.1s;">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="تكنولوجيا وبرمجة" class="category-img">
+                        <div class="category-overlay">
+                            <h3 class="category-title">تكنولوجيا وبرمجة</h3>
+                            <p>أحدث الإصدارات التقنية</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="category-card fade-in-up" style="animation-delay: 0.2s;">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="علم النفس" class="category-img">
+                        <div class="category-overlay">
+                            <h3 class="category-title">علم النفس وتطوير الذات</h3>
+                            <p>كتب التنمية البشرية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="newsletter-box fade-in-up">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 mb-4 mb-lg-0">
+                                <h2 class="newsletter-title">انضم إلى قائمة المراسلة</h2>
+                                <p class="text-secondary">اشترك الآن واحصل على آخر الإصدارات والعروض الحصرية مباشرة في بريدك الإلكتروني. كن أول من يعرف عن الكتب الجديدة والعروض الخاصة.</p>
+                            </div>
+                            <div class="col-lg-6">
+                                <form class="newsletter-form">
+                                    <div class="mb-3">
+                                        <input type="email" class="form-control form-control-cyber" placeholder="بريدك الإلكتروني" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <input type="text" class="form-control form-control-cyber" placeholder="اسمك" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-cyber w-100">اشتراك الآن</button>
+                                    <div class="form-text text-secondary mt-3">نعد بعدم مشاركة بياناتك مع أي طرف ثالث. يمكنك إلغاء الاشتراك في أي وقت.</div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a href="#" class="footer-logo d-block mb-4">
+                        <i class="fas fa-code me-2"></i>مكتبة السايبر
+                    </a>
+                    <p class="footer-text">وجهتكم الأولى للكتب الرقمية والورقية منذ 2018. نقدم أحدث العناوين في جميع المجالات مع خدمة توصيل سريعة ودعم فني على مدار الساعة.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-snapchat"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>روابط سريعة</h5>
+                        <ul>
+                            <li><a href="#">الرئيسية</a></li>
+                            <li><a href="#categories">التصنيفات</a></li>
+                            <li><a href="#bestsellers">الأكثر مبيعاً</a></li>
+                            <li><a href="#new-releases">الإصدارات الجديدة</a></li>
+                            <li><a href="#">عروض خاصة</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>خدماتنا</h5>
+                        <ul>
+                            <li><a href="#">التوصيل والشحن</a></li>
+                            <li><a href="#">الدفع الآمن</a></li>
+                            <li><a href="#">الأسئلة الشائعة</a></li>
+                            <li><a href="#">سياسة الإرجاع</a></li>
+                            <li><a href="#">اتصل بنا</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-links">
+                        <h5>معلومات الاتصال</h5>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt me-2"></i>الرياض، المملكة العربية السعودية</li>
+                            <li><i class="fas fa-phone me-2"></i>+966 11 123 4567</li>
+                            <li><i class="fas fa-envelope me-2"></i>info@cyberlibrary.com</li>
+                            <li><i class="fas fa-clock me-2"></i>الأحد - الخميس: 9 ص - 10 م</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 مكتبة السايبر. جميع الحقوق محفوظة. | تم التصميم بتقنيات المستقبل</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Matrix Background Effect
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const arabicChars = 'مكتبةالسايبرللكتبالرقميةوالورقية0123456789';
+        const chars = arabicChars.split('');
+        
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+        
+        for(let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+        
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(10, 10, 15, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00d9ff';
+            ctx.font = `${fontSize}px 'Changa', sans-serif`;
+            
+            for(let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                drops[i]++;
+            }
+        }
+        
+        // Scroll animation for elements
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in-up');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial state for animated elements
+            const animatedElements = document.querySelectorAll('.fade-in-up');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            });
+            
+            // Initialize matrix effect
+            setInterval(drawMatrix, 50);
+            
+            // Trigger first animation check
+            setTimeout(animateOnScroll, 100);
+            
+            // Add scroll event listener
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // Navbar scroll effect
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Add to cart functionality
+            const addToCartButtons = document.querySelectorAll('.btn-cyber');
+            const cartBadge = document.querySelector('.cart-badge');
+            
+            addToCartButtons.forEach(button => {
+                if (button.textContent.includes('شراء')) {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        // Update cart count
+                        let currentCount = parseInt(cartBadge.textContent);
+                        cartBadge.textContent = currentCount + 1;
+                        
+                        // Visual feedback
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-check me-2"></i>تمت الإضافة';
+                        this.style.background = 'linear-gradient(to right, #00ff9d, #00d9ff)';
+                        
+                        // Reset button after 2 seconds
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                            this.style.background = 'linear-gradient(to right, #00d9ff, #9d4edd)';
+                        }, 2000);
+                    });
+                }
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // In a real app, you would send this to a server
+                    alert('شكراً لك! تم اشتراكك في النشرة البريدية بنجاح.');
+                    this.reset();
+                });
+            }
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Responsive canvas resize
+            window.addEventListener('resize', function() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        });
+    </script>
+</body>
+</html>
